@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTNH Recipe Book</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>GTNH Recipe Book</h1>
+    </header>
+    <main>
+        <div class="search-container">
+            <input type="text" id="search-bar" placeholder="Search for an item...">
+        </div>
+        <div id="item-list" class="item-list-container">
+            <!-- Item list will be populated by JavaScript -->
+        </div>
+        <div id="recipe-details" class="recipe-details-container">
+            <!-- Recipe details will be populated by JavaScript -->
+        </div>
+        <div id="data-entry-guide">
+            <h2>How to Add Data</h2>
+            <p>To add your own items, machines, and recipes, you need to edit the <code>data.json</code> file. Follow the structure provided in that file.</p>
+            <h3>Items</h3>
+            <p>Add new items to the "items" array. Each item should have a unique "id" and a "name".</p>
+            <pre>
+{
+  "id": "your_item_id",
+  "name": "Your Item Name"
+}
+            </pre>
+            <h3>Machines</h3>
+            <p>Add new machines to the "machines" array. Each machine should have a unique "id" and a "name".</p>
+            <pre>
+{
+  "id": "your_machine_id",
+  "name": "Your Machine Name"
+}
+            </pre>
+            <h3>Recipes</h3>
+            <p>Add new recipes to the "recipes" array. Each recipe needs an "id", an "outputs" array, an "inputs" array, a "machineId", a "duration" (in ticks), and the "euPerTick".</p>
+            <pre>
+{
+  "id": "your_recipe_id",
+  "outputs": [
+    { "itemId": "output_item_id", "quantity": 1 }
+  ],
+  "inputs": [
+    { "itemId": "input_item_id_1", "quantity": 2 },
+    { "itemId": "input_item_id_2", "quantity": 4 }
+  ],
+  "machineId": "your_machine_id",
+  "duration": 100,
+  "euPerTick": 16
+}
+            </pre>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

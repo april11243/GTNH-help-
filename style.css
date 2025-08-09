@@ -1,0 +1,75 @@
+body {
+    font-family: sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1, h2 {
+    margin-bottom: 10px;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+    padding: 0 20px;
+}
+
+.search-container {
+    margin-bottom: 20px;
+}
+
+#search-bar {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+}
+
+.item-list-container {
+    margin-bottom: 20px;
+}
+
+#item-list .item {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+#item-list .item:hover {
+    background: #f0f0f0;
+}
+
+.recipe-details-container {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+}
+
+#data-entry-guide {
+    margin-top: 40px;
+    background: #e7e7e7;
+    padding: 20px;
+    border: 1px solid #ccc;
+}
+
+pre {
+    background: #fff;
+    padding: 10px;
+    border: 1px solid #ddd;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}

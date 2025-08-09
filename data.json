@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "id": "item_wood_stick",
+      "name": "Wood Stick"
+    },
+    {
+      "id": "item_wood_plank",
+      "name": "Wooden Plank"
+    },
+    {
+      "id": "item_iron_plate",
+      "name": "Iron Plate"
+    },
+    {
+      "id": "item_iron_gear",
+      "name": "Iron Gear"
+    }
+  ],
+  "machines": [
+    {
+      "id": "machine_crafting_table",
+      "name": "Crafting Table"
+    },
+    {
+      "id": "machine_basic_assembler",
+      "name": "Basic Assembler"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe_iron_gear_1",
+      "outputs": [
+        {
+          "itemId": "item_iron_gear",
+          "quantity": 1
+        }
+      ],
+      "inputs": [
+        {
+          "itemId": "item_iron_plate",
+          "quantity": 4
+        }
+      ],
+      "machineId": "machine_basic_assembler",
+      "duration": 400,
+      "euPerTick": 2
+    },
+    {
+      "id": "recipe_wood_plank_1",
+      "outputs": [
+        {
+          "itemId": "item_wood_plank",
+          "quantity": 4
+        }
+      ],
+      "inputs": [
+        {
+          "itemId": "item_wood_stick",
+          "quantity": 1
+        }
+      ],
+      "machineId": "machine_crafting_table",
+      "duration": 20,
+      "euPerTick": 0
+    }
+  ]
+}
