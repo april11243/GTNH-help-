@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTNH Recipe Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Add some specific styles for the admin page */
+        main section {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        form label {
+            margin-top: 10px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        form input, form button {
+            padding: 10px;
+            font-size: 16px;
+        }
+        form button {
+            margin-top: 20px;
+            cursor: pointer;
+            background-color: #333;
+            color: white;
+            border: none;
+        }
+        form button:hover {
+            background-color: #555;
+        }
+        fieldset {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-top: 20px;
+        }
+        legend {
+            font-weight: bold;
+        }
+        .dynamic-input-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .dynamic-input-row input {
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Recipe Admin</h1>
+        <a href="index.html" style="position: absolute; top: 20px; right: 20px; color: white;">Back to Recipe Book</a>
+    </header>
+    <main>
+        <!-- Add Item Form -->
+        <section id="item-form-section">
+            <h2>Add New Item</h2>
+            <form id="add-item-form">
+                <label for="item-id">Item ID (must be unique):</label>
+                <input type="text" id="item-id" required placeholder="e.g., item_iron_plate">
+                <label for="item-name">Item Name:</label>
+                <input type="text" id="item-name" required placeholder="e.g., Iron Plate">
+                <label for="item-image">Item Image (optional):</label>
+                <input type="file" id="item-image" accept="image/*">
+                <button type="submit">Generate Item JSON</button>
+            </form>
+        </section>
+
+        <!-- Add Machine Form -->
+        <section id="machine-form-section">
+            <h2>Add New Machine</h2>
+            <form id="add-machine-form">
+                <label for="machine-id">Machine ID (must be unique):</label>
+                <input type="text" id="machine-id" required placeholder="e.g., machine_basic_assembler">
+                <label for="machine-name">Machine Name:</label>
+                <input type="text" id="machine-name" required placeholder="e.g., Basic Assembler">
+                <button type="submit">Generate Machine JSON</button>
+            </form>
+        </section>
+
+        <!-- Add Recipe Form -->
+        <section id="recipe-form-section">
+            <h2>Add New Recipe</h2>
+            <form id="add-recipe-form">
+                <label for="recipe-id">Recipe ID (must be unique):</label>
+                <input type="text" id="recipe-id" required placeholder="e.g., recipe_iron_gear_1">
+
+                <fieldset>
+                    <legend>Inputs</legend>
+                    <div id="recipe-inputs-container">
+                        <!-- Dynamic inputs will be added here by JS -->
+                    </div>
+                    <button type="button" id="add-recipe-input-btn">Add Input</button>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Outputs</legend>
+                    <div id="recipe-outputs-container">
+                        <!-- Dynamic outputs will be added here by JS -->
+                    </div>
+                    <button type="button" id="add-recipe-output-btn">Add Output</button>
+                </fieldset>
+
+                <label for="recipe-machine-id">Machine ID:</label>
+                <input type="text" id="recipe-machine-id" required placeholder="e.g., machine_basic_assembler">
+
+                <label for="recipe-duration">Duration (ticks):</label>
+                <input type="number" id="recipe-duration" required placeholder="e.g., 400">
+
+                <label for="recipe-eut">Energy (EU/t):</label>
+                <input type="number" id="recipe-eut" required placeholder="e.g., 2">
+
+                <button type="submit">Generate Recipe JSON</button>
+            </form>
+        </section>
+
+        <!-- JSON Output Section -->
+        <section id="output-section">
+            <h2>Generated JSON</h2>
+            <p>Copy the text below and add it to the correct array in your <code>data.json</code> file.</p>
+            <pre id="json-output-area" style="background: #eee; border: 1px solid #ccc; padding: 10px; min-height: 50px; white-space: pre-wrap; word-wrap: break-word;"></pre>
+            <button type="button" id="copy-json-btn">Copy to Clipboard</button>
+        </section>
+    </main>
+    <script src="admin.js"></script>
+</body>
+</html>
